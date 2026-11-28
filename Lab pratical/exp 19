@@ -1,0 +1,10 @@
+from sklearn.naive_bayes import GaussianNB
+
+X = [[25, 30000], [35, 40000],
+     [45, 80000], [50, 90000]]
+y = ['No', 'No', 'Yes', 'Yes']
+
+model = GaussianNB()
+model.fit(X, y)
+
+print("Loan Status:", model.predict([[40, 75000]]))
