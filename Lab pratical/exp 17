@@ -1,0 +1,10 @@
+from sklearn.neighbors import KNeighborsClassifier
+
+X = [[2, 3000], [3, 4000],
+     [4, 5000], [6, 6000]]
+y = ['Low', 'Low', 'Medium', 'High']
+
+model = KNeighborsClassifier(n_neighbors=1)
+model.fit(X, y)
+
+print("Price Range:", model.predict([[4, 5000]]))
