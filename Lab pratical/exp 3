@@ -1,0 +1,15 @@
+import pandas as pd
+from sklearn.tree import DecisionTreeClassifier
+
+data = pd.DataFrame({
+    'Weather': [0, 0, 1, 1, 0, 1],
+    'Play': [0, 0, 1, 1, 0, 1]
+})
+
+X = data[['Weather']]
+y = data['Play']
+
+model = DecisionTreeClassifier(criterion='entropy')
+model.fit(X, y)
+
+print("Prediction:", model.predict([[0]]))
