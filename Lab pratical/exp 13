@@ -1,0 +1,9 @@
+from sklearn.linear_model import LinearRegression
+
+X = [[2018], [2019], [2020], [2021], [2022]]
+y = [500000, 550000, 600000, 650000, 700000]
+
+model = LinearRegression()
+model.fit(X, y)
+
+print("Car Price:", model.predict([[2023]]))
