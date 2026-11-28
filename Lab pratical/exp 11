@@ -1,0 +1,10 @@
+from sklearn.tree import DecisionTreeClassifier
+
+X = [[20, 30000], [25, 40000],
+     [40, 80000], [50, 90000]]
+y = ['Low', 'Low', 'High', 'High']
+
+model = DecisionTreeClassifier()
+model.fit(X, y)
+
+print("Credit Score:", model.predict([[35, 70000]]))
