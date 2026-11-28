@@ -1,0 +1,24 @@
+data = [
+    ['Sunny', 'Warm', 'Yes'],
+    ['Sunny', 'Cold', 'Yes'],
+    ['Rainy', 'Cold', 'No']
+]
+
+S = ['0', '0']
+G = [['?', '?']]
+
+for row in data:
+    x, y = row[:-1], row[-1]
+
+    if y == 'Yes':
+        for i in range(2):
+            if S[i] == '0':
+                S[i] = x[i]
+            elif S[i] != x[i]:
+                S[i] = '?'
+    else:
+        G = [g for g in G if not all(
+            g[i] == '?' or g[i] == x[i] for i in range(2))]
+
+print("Specific Boundary:", S)
+print("General Boundary:", G)
