@@ -1,0 +1,9 @@
+from sklearn.neighbors import KNeighborsClassifier
+
+X = [[1, 2], [2, 3], [3, 4], [6, 7]]
+y = ['A', 'A', 'A', 'B']
+
+model = KNeighborsClassifier(n_neighbors=3)
+model.fit(X, y)
+
+print("Prediction:", model.predict([[2, 2]]))
