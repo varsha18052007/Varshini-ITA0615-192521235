@@ -1,0 +1,18 @@
+data = [
+    ['Sunny', 'Warm', 'Yes'],
+    ['Sunny', 'Warm', 'Yes'],
+    ['Rainy', 'Cold', 'No'],
+    ['Sunny', 'Warm', 'Yes']
+]
+
+h = ['0', '0']
+
+for row in data:
+    if row[-1] == 'Yes':
+        for i in range(2):
+            if h[i] == '0':
+                h[i] = row[i]
+            elif h[i] != row[i]:
+                h[i] = '?'
+
+print("Final Hypothesis:", h)
